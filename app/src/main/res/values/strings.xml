@@ -1,20 +1,14 @@
 <resources>
-    <string name="app_name">Botlang</string>
-    <string name="botlang_tagline">Structured Bot Scripting &amp; Automation</string>
-    <string name="botlang_status_title">Workspace Ready</string>
-    <string name="botlang_status_subtitle">Core foundation, deterministic versioning, and Material 3 shell are configured.</string>
-    <string name="botlang_version_label">Version</string>
-    <string name="botlang_license_label">License</string>
-    <string name="botlang_license_value">GNU GPL v3.0</string>
-    <string name="botlang_author_label">Author</string>
-    <string name="botlang_author_value">Tamal Mitra</string>
-    <string name="botlang_copyright_notice">© 2026 Tamal Mitra. Licensed under GNU GPL v3.0.</string>
-    <string name="botlang_roadmap_header">Foundation Modules</string>
-    <string name="botlang_module_ci_title">CI/CD &amp; Signed Releases</string>
-    <string name="botlang_module_ci_desc">Automated Debug and deterministic Release APK workflows configured via GitHub Actions.</string>
-    <string name="botlang_module_memory_title">Project Memory Ledger</string>
-    <string name="botlang_module_memory_desc">Persistent specification, feature registry, and anti-downgrade roadmap tracking.</string>
-    <string name="botlang_module_core_title">Botlang Runtime Ready</string>
-    <string name="botlang_module_core_desc">Edge-to-edge Jetpack Compose architecture prepared for parser, compiler, and bot modules.</string>
-    <string name="botlang_icon_desc">Botlang emblem</string>
+    <string name="app_name">Nitro Lap</string>
+    <string name="game_tagline">20-Second 3D Sprint Circuit</string>
+    <string name="author_credit">© 2026 Tamal Mitra · GNU GPL v3.0</string>
+    <string name="btn_race_now">START SPRINT LAP</string>
+    <string name="btn_race_again">RACE AGAIN</string>
+    <string name="btn_garage">GARAGE</string>
+    <string name="hud_nitro">NITRO</string>
+    <string name="hud_brake">BRAKE</string>
+    <string name="hud_steer_left">Steer Left</string>
+    <string name="hud_steer_right">Steer Right</string>
+    <string name="hud_sound_toggle">Toggle Engine Sound</string>
+    <string name="hud_auto_gas">Auto Gas</string>
 </resources>

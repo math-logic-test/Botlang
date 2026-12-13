@@ -1,5 +1,5 @@
 /*
- * Botlang — NBot Language System
+ * Nitro Lap — 3D Sprint Racing Game
  * Copyright (C) 2026 Tamal Mitra
  *
  * This program is free software: you can redistribute it and/or modify
@@ -9,300 +9,139 @@
  */
 package com.example
 
+import android.content.Context
+import android.opengl.GLSurfaceView
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Analytics
-import androidx.compose.material.icons.filled.Science
-import androidx.compose.material.icons.filled.Terminal
-import androidx.compose.material.icons.outlined.Analytics
-import androidx.compose.material.icons.outlined.Science
-import androidx.compose.material.icons.outlined.Terminal
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.ui.ConsoleScreen
-import com.example.ui.DashboardScreen
-import com.example.ui.NBotUiState
-import com.example.ui.NBotViewModel
-import com.example.ui.SpecsAndLabScreen
-import com.example.ui.WorkspaceTab
+import androidx.compose.ui.viewinterop.AndroidView
+import com.example.racing.CarType
+import com.example.racing.RaceAudio
+import com.example.racing.RaceGlRenderer
+import com.example.racing.RaceHudSnapshot
+import com.example.racing.RaceInputState
+import com.example.racing.RacePhase
+import com.example.racing.RacePhysics
+import com.example.racing.RaceTrack
+import com.example.ui.RaceHudOverlay
 import com.example.ui.theme.BotlangTheme
 
 class MainActivity : ComponentActivity() {
+  private val track by lazy { RaceTrack() }
+  private val physics by lazy { RacePhysics(track) }
+  private val input = RaceInputState()
+  private val audio = RaceAudio()
+
+  private var glView: GLSurfaceView? = null
+  private var hudState by mutableStateOf(RaceHudSnapshot())
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
+
+    val prefs = getSharedPreferences("nitro_lap_prefs", Context.MODE_PRIVATE)
+    val savedBest = prefs.getFloat("best_lap_sec", -1f)
+    if (savedBest > 0f) {
+      physics.bestLapSec = savedBest
+    }
+    hudState = physics.snapshot(audio.soundEnabled, input.autoAccelerate)
+
     setContent {
-      BotlangTheme {
-        BotlangAppRoot()
-      }
-    }
-  }
-}
-
-@Composable
-fun BotlangAppRoot(viewModel: NBotViewModel = viewModel()) {
-  val state by viewModel.uiState.collectAsStateWithLifecycle()
-
-  BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-    val useRail = maxWidth >= 700.dp
-
-    if (useRail) {
-      Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        containerColor = MaterialTheme.colorScheme.background,
-        contentWindowInsets = WindowInsets.safeDrawing,
-      ) { innerPadding ->
-        Row(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-          NavigationRail(modifier = Modifier.fillMaxHeight()) {
-            WorkspaceTab.entries.forEach { tab ->
-              NavigationRailItem(
-                selected = state.selectedTab == tab,
-                onClick = { viewModel.selectTab(tab) },
-                icon = { TabIcon(tab, state.selectedTab == tab) },
-                label = { Text(tab.label) },
-                modifier = Modifier.testTag("nav_tab_${tab.name.lowercase()}"),
-              )
-            }
+      BotlangTheme(darkTheme = true) {
+        val currentHud = hudState
+        BackHandler(enabled = currentHud.phase != RacePhase.GARAGE) {
+          glView?.queueEvent {
+            physics.returnToGarage()
+            hudState = physics.snapshot(audio.soundEnabled, input.autoAccelerate)
           }
-          MainContentArea(
-            state = state,
-            viewModel = viewModel,
-            modifier = Modifier.weight(1f).fillMaxHeight(),
+        }
+
+        Box(modifier = Modifier.fillMaxSize()) {
+          AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { ctx ->
+              GLSurfaceView(ctx).apply {
+                setEGLContextClientVersion(3)
+                preserveEGLContextOnPause = true
+                setRenderer(
+                  RaceGlRenderer(
+                    context = ctx,
+                    physics = physics,
+                    input = input,
+                    audio = audio,
+                    onHudUpdate = { snap ->
+                      if (snap.isNewBest && snap.bestLapSec != null) {
+                        prefs.edit().putFloat("best_lap_sec", snap.bestLapSec).apply()
+                      }
+                      runOnUiThread { hudState = snap }
+                    },
+                  )
+                )
+                renderMode = GLSurfaceView.RENDERMODE_CONTINUOUSLY
+                glView = this
+              }
+            },
+          )
+
+          RaceHudOverlay(
+            hud = currentHud,
+            onSelectCar = { car: CarType ->
+              glView?.queueEvent {
+                physics.selectCar(car)
+                val snap = physics.snapshot(audio.soundEnabled, input.autoAccelerate)
+                runOnUiThread { hudState = snap }
+              }
+            },
+            onStartRace = {
+              glView?.queueEvent {
+                physics.startRaceCountdown()
+                val snap = physics.snapshot(audio.soundEnabled, input.autoAccelerate)
+                runOnUiThread { hudState = snap }
+              }
+            },
+            onReturnToGarage = {
+              glView?.queueEvent {
+                physics.returnToGarage()
+                val snap = physics.snapshot(audio.soundEnabled, input.autoAccelerate)
+                runOnUiThread { hudState = snap }
+              }
+            },
+            onToggleSound = {
+              audio.soundEnabled = !audio.soundEnabled
+              hudState = hudState.copy(soundEnabled = audio.soundEnabled)
+            },
+            onToggleAutoGas = {
+              input.autoAccelerate = !input.autoAccelerate
+              hudState = hudState.copy(autoAccelerate = input.autoAccelerate)
+            },
+            onSteerLeft = { pressed -> input.steerLeft = pressed },
+            onSteerRight = { pressed -> input.steerRight = pressed },
+            onNitro = { pressed -> input.nitroPressed = pressed },
+            onBrake = { pressed -> input.brakePressed = pressed },
+            onThrottle = { pressed -> input.throttlePressed = pressed },
           )
         }
-      }
-    } else {
-      Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        containerColor = MaterialTheme.colorScheme.background,
-        contentWindowInsets = WindowInsets.safeDrawing,
-        bottomBar = {
-          NavigationBar {
-            WorkspaceTab.entries.forEach { tab ->
-              NavigationBarItem(
-                selected = state.selectedTab == tab,
-                onClick = { viewModel.selectTab(tab) },
-                icon = { TabIcon(tab, state.selectedTab == tab) },
-                label = { Text(tab.label) },
-                modifier = Modifier.testTag("nav_tab_${tab.name.lowercase()}"),
-              )
-            }
-          }
-        },
-      ) { innerPadding ->
-        MainContentArea(
-          state = state,
-          viewModel = viewModel,
-          modifier = Modifier.fillMaxSize().padding(innerPadding),
-        )
       }
     }
   }
-}
 
-@Composable
-private fun TabIcon(tab: WorkspaceTab, selected: Boolean) {
-  val icon =
-    when (tab) {
-      WorkspaceTab.CONSOLE -> if (selected) Icons.Filled.Terminal else Icons.Outlined.Terminal
-      WorkspaceTab.DASHBOARD -> if (selected) Icons.Filled.Analytics else Icons.Outlined.Analytics
-      WorkspaceTab.LAB -> if (selected) Icons.Filled.Science else Icons.Outlined.Science
-    }
-  Icon(imageVector = icon, contentDescription = tab.label)
-}
-
-@Composable
-private fun MainContentArea(
-  state: NBotUiState,
-  viewModel: NBotViewModel,
-  modifier: Modifier = Modifier,
-) {
-  Box(
-    modifier = modifier.verticalScroll(rememberScrollState()),
-    contentAlignment = Alignment.TopCenter,
-  ) {
-    Column(
-      modifier =
-        Modifier
-          .widthIn(max = 720.dp)
-          .fillMaxWidth()
-          .padding(horizontal = 16.dp, vertical = 14.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-      CompactTopHeader(state = state)
-
-      if (state.isBusy) {
-        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-      }
-
-      state.statusBanner?.let { msg ->
-        Surface(
-          shape = RoundedCornerShape(12.dp),
-          color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f),
-          modifier = Modifier.fillMaxWidth().testTag("status_banner"),
-        ) {
-          Text(
-            text = msg,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onTertiaryContainer,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-          )
-        }
-      }
-
-      when (state.selectedTab) {
-        WorkspaceTab.CONSOLE ->
-          ConsoleScreen(
-            state = state,
-            onSelectMode = viewModel::setDeploymentMode,
-            onSelectDomain = viewModel::setDomain,
-            onSelectFunction = viewModel::selectFunctionMode,
-            onInputChange = viewModel::updateInputText,
-            onLabelChange = viewModel::updateIngestLabel,
-            onClassesChange = viewModel::updateClassesText,
-            onNewFieldChange = viewModel::updateNewFieldName,
-            onAddField = viewModel::addSchemaField,
-            onRemoveField = viewModel::removeSchemaField,
-            onPromptChange = viewModel::updatePromptText,
-            onTemplateChange = viewModel::updateFormatTemplate,
-            onStrengthChange = viewModel::updateConstraintStrength,
-            onToggleAutoStrength = viewModel::toggleAutoStrength,
-            onLoadCorpus = viewModel::loadSampleCorpus,
-            onReset = viewModel::resetSystem,
-            onExecute = viewModel::executePrimaryAction,
-          )
-        WorkspaceTab.DASHBOARD ->
-          DashboardScreen(
-            snapshot = state.inspection,
-            selectedBotId = state.selectedBotId,
-            onSelectBot = viewModel::selectBot,
-          )
-        WorkspaceTab.LAB ->
-          SpecsAndLabScreen(
-            snapshot = state.inspection,
-            evalResults = state.evalResults,
-            isBusy = state.isBusy,
-            onRunEval = viewModel::runEvaluationSuite,
-          )
-      }
-
-      Text(
-        text = stringResource(R.string.botlang_copyright_notice),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.align(Alignment.CenterHorizontally).padding(vertical = 8.dp).testTag("copyright_footer"),
-      )
-    }
+  override fun onResume() {
+    super.onResume()
+    glView?.onResume()
+    audio.start()
   }
-}
 
-@Composable
-private fun CompactTopHeader(state: NBotUiState) {
-  val gradient =
-    Brush.linearGradient(
-      colors =
-        listOf(
-          MaterialTheme.colorScheme.primaryContainer,
-          MaterialTheme.colorScheme.secondaryContainer,
-        )
-    )
-  Box(
-    modifier =
-      Modifier
-        .fillMaxWidth()
-        .clip(RoundedCornerShape(20.dp))
-        .background(gradient)
-        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f), RoundedCornerShape(20.dp))
-        .padding(14.dp)
-        .testTag("hero_header_card"),
-  ) {
-    Row(
-      modifier = Modifier.fillMaxWidth(),
-      horizontalArrangement = Arrangement.SpaceBetween,
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-      ) {
-        Surface(
-          modifier = Modifier.size(44.dp),
-          shape = RoundedCornerShape(12.dp),
-          color = MaterialTheme.colorScheme.surface,
-        ) {
-          Image(
-            painter = painterResource(id = R.drawable.ic_launcher_foreground),
-            contentDescription = stringResource(R.string.botlang_icon_desc),
-            modifier = Modifier.fillMaxSize().padding(2.dp),
-          )
-        }
-        Column {
-          Text(
-            text = stringResource(R.string.app_name),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
-          )
-          Text(
-            text = "NBot Engine · ${state.inspection.vitals.totalBotCount} bots · ${state.inspection.vitals.edgeCount} edges",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
-          )
-        }
-      }
-
-      Surface(
-        shape = RoundedCornerShape(999.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
-      ) {
-        Text(
-          text = "v${BuildConfig.VERSION_NAME}",
-          style = MaterialTheme.typography.labelMedium,
-          color = MaterialTheme.colorScheme.primary,
-          modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp).testTag("version_badge"),
-        )
-      }
-    }
+  override fun onPause() {
+    audio.stop()
+    glView?.onPause()
+    super.onPause()
   }
 }

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Botlang"
+rootProject.name = "Nitro Lap"
 
 include(":app")

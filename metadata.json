@@ -1,6 +1,6 @@
 {
-  "name": "Botlang",
-  "description": "Botlang Android application by Tamal Mitra — modular bot language and automation companion.",
+  "name": "Nitro Lap",
+  "description": "Fast 3rd-person 3D sprint car racing game with twin nitro booster and a 20-second single-lap circuit.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13
+
+### Added
+- **Nitro Lap 3D Racing Engine (`com.example.racing`):**
+  - OpenGL ES 3.0 renderer (`RaceGlRenderer`) with golden-hour sunset sky dome, tangent-space normal-mapped asphalt circuit, FIA red/white rumble curbs, concrete safety walls, checkered start/finish gantry, animated glowing Nitro Boost pads, grounded car contact shadows, and additive twin nitro exhaust plumes.
+  - Pure-Kotlin glTF 2.0 binary loader (`GlbLoader`) loading real CC0 `.glb` car models (`race.glb`, `race_future.glb`, `sedan_sports.glb`) and roadside props (`tree_large.glb`, `cone.glb`) with spinning wheels and responsive front-wheel steering.
+  - Tuned ~1,180m Catmull-Rom sprint circuit (`RaceTrack`) + 60Hz arcade-sim physics (`RacePhysics`) targeting a fast **~20-second single lap** alongside a rival pace car and speed-reactive procedural `AudioTrack` engine/nitro synth (`RaceAudio`).
+  - Full-bleed multi-touch motorsport HUD (`RaceHudOverlay`) with Garage car selector, 3-2-1-GO starting lights, circuit minimap, simultaneous Left/Right/Brake/Nitro thumb pads, peripheral Nitro speed lines, and medal podium summary with `SharedPreferences` best-lap persistence.
+- **Asset Attribution:** Added CC0 1.0 asset credits for Kenney Car Kit and Poly Haven 1K PBR textures in `NOTICE`.
+- **Unit Tests (`RacePhysicsTest`):** Verified closed track bounds, nitro speed/FOV boost physics, and ~20s sprint lap completion.
+
+### Changed
+- Archived previous **Botlang v0.2.0** codebase on branch `botlang-v0.2-archive` and repurposed `main` for **Nitro Lap**.
+
 ## [0.2.0] - 2026-12-13
 
 ### Added
