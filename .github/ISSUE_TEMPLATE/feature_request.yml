@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new Botlang capability or improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: What would you like Botlang to support?
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why is this useful?
+      description: Explain the use case and expected user experience.
+    validations:
+      required: true

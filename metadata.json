@@ -1,0 +1,6 @@
+{
+  "name": "Botlang",
+  "description": "Botlang Android application by Tamal Mitra — modular bot language and automation companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

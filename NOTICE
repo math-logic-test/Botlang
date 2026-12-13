@@ -1,0 +1,17 @@
+Botlang — Structured Bot Scripting & Automation
+Copyright (C) 2026 Tamal Mitra
+
+This software is licensed under the GNU General Public License, Version 3 (GPL-3.0).
+See the LICENSE file in the root of this repository for the full license text.
+
+REQUIRED ATTRIBUTION NOTICE (GNU GPL v3.0):
+In accordance with Sections 4, 5, and 7(b) of the GNU General Public License v3.0,
+any redistribution, modification, fork, or derivative work of Botlang (in source
+or compiled APK/binary form) MUST:
+  1. Retain all copyright notices identifying Tamal Mitra as the original author.
+  2. Retain this NOTICE file and the LICENSE file verbatim.
+  3. Prominently display attribution to Tamal Mitra in derivative documentation
+     and About/Legal screens.
+  4. Clearly mark any modified files with the nature and date of changes.
+  5. Distribute the complete corresponding source code under the same GNU GPL v3.0
+     license.
