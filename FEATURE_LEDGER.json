@@ -1,0 +1,113 @@
+{
+  "project": "Botlang",
+  "author": "Tamal Mitra",
+  "license": "GNU GPL v3.0",
+  "version": "0.1.0",
+  "versionCode": 1,
+  "applicationId": "com.aistudio.botlang.kxqmtp",
+  "namespace": "com.example",
+  "features": [
+    {
+      "id": "FEAT-001",
+      "name": "Botlang Identity & Custom Adaptive Icon",
+      "version": "0.1.0",
+      "status": "implemented",
+      "artifacts": [
+        "metadata.json",
+        "settings.gradle.kts",
+        "app/build.gradle.kts",
+        "app/src/main/res/values/strings.xml",
+        "app/src/main/res/drawable/ic_launcher_background.xml",
+        "app/src/main/res/drawable/ic_launcher_foreground.xml",
+        "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+        "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png"
+      ],
+      "invariants": [
+        "applicationId remains com.aistudio.botlang.kxqmtp",
+        "app_name remains Botlang",
+        "Custom geometric >_ bot emblem replaces default Android icon"
+      ]
+    },
+    {
+      "id": "FEAT-002",
+      "name": "Botlang Material 3 Theme & Bundled Typography",
+      "version": "0.1.0",
+      "status": "implemented",
+      "artifacts": [
+        "app/src/main/java/com/example/ui/theme/Color.kt",
+        "app/src/main/java/com/example/ui/theme/Type.kt",
+        "app/src/main/java/com/example/ui/theme/Theme.kt",
+        "app/src/main/res/font/space_grotesk.ttf",
+        "app/src/main/res/font/plus_jakarta_sans.ttf",
+        "app/src/main/res/font/jetbrains_mono.ttf"
+      ],
+      "invariants": [
+        "Light and Dark M3 color schemes defined",
+        "All fonts bundled statically in res/font/"
+      ]
+    },
+    {
+      "id": "FEAT-003",
+      "name": "Botlang Workspace Starter Screen",
+      "version": "0.1.0",
+      "status": "implemented",
+      "artifacts": [
+        "app/src/main/java/com/example/MainActivity.kt"
+      ],
+      "testTags": [
+        "hero_header_card",
+        "version_badge",
+        "meta_version_card",
+        "meta_license_card",
+        "meta_author_card",
+        "module_ci",
+        "module_memory",
+        "module_core",
+        "copyright_footer"
+      ],
+      "invariants": [
+        "Edge-to-edge WindowInsets.safeDrawing applied",
+        "Responsive max width 600.dp",
+        "Displays live BuildConfig.VERSION_NAME and Tamal Mitra GPL-3.0 notice"
+      ]
+    },
+    {
+      "id": "FEAT-004",
+      "name": "GitHub Actions CI/CD & Deterministic Signing",
+      "version": "0.1.0",
+      "status": "implemented",
+      "artifacts": [
+        ".github/workflows/android-ci.yml",
+        ".github/workflows/release.yml",
+        "docs/KEYSTORE_SETUP.md",
+        "docs/VERSIONING.md"
+      ],
+      "invariants": [
+        "Builds both Debug and Release APKs",
+        "Never generates random ephemeral release keys",
+        "Uses JDK 21 and Gradle wrapper"
+      ]
+    },
+    {
+      "id": "FEAT-005",
+      "name": "Strong License, Copyright & Repository Documentation",
+      "version": "0.1.0",
+      "status": "implemented",
+      "artifacts": [
+        "LICENSE",
+        "NOTICE",
+        "COPYRIGHT.md",
+        "README.md",
+        "CONTRIBUTING.md",
+        "CODE_OF_CONDUCT.md",
+        "SECURITY.md",
+        "CHANGELOG.md",
+        "VERSION"
+      ],
+      "invariants": [
+        "GNU GPL v3.0 license preserved",
+        "Tamal Mitra attribution preserved in NOTICE, COPYRIGHT.md, and source headers"
+      ]
+    }
+  ]
+}
