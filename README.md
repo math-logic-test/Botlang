@@ -11,19 +11,20 @@
 
 ---
 
-## Features (v0.3.0)
+## Features (v0.3.1)
 
-- **3rd-Person 3D OpenGL ES 3.0 Engine:** Sunset sky dome, Poly Haven 1K normal-mapped asphalt circuit, red/white FIA rumble curbs, concrete safety walls, checkered start/finish gantry, grounded contact shadows, and CC0 3D `.glb` race cars with spinning & steering wheels.
-- **Twin Nitro Booster & Track Pads:** Hold **NITRO** to fire twin rear exhaust flames, widen the chase camera FOV with radial speed lines, and surge past **290+ km/h**; hit glowing cyan track pads to recharge mid-lap.
-- **20-Second Single-Lap Sprint:** Quick `3-2-1-GO` launch against a rival pace car, live `20.00s` target delta, circuit minimap, 3 selectable cars (**Apex F1**, **Vortex Proto**, **Hyper GT**), procedural engine/nitro audio, and persistent personal best lap tracking.
+- **Upgraded OpenGL ES 3.0 PBR Engine:** Cook-Torrance GGX BRDF, procedural sunset-sky IBL reflections, 2048×2048 4-tap PCF directional shadow mapping, ACES Filmic tone mapping, Poly Haven 1K normal/roughness-mapped asphalt circuit, red/white FIA rumble curbs, 3D concrete safety walls, distant mountain skyline, and textured pine trees.
+- **Realistic 3D Supercars & Track Props:** Hierarchical multi-material glTF 2.0 loader (`GlbLoader`) rendering **Corsa 458** (`ferrari_gt.glb`), **Aether GT** (`car_concept.glb`), and **Cobalt 458-R** with steering & spinning wheels, dynamic brake taillights, plus Poly Haven `barrier.glb` and `lamp.glb` trackside props.
+- **Twin Nitro Booster & Track Pads:** Hold **NITRO** to fire twin rear exhaust flames, widen the chase camera FOV with radial speed lines, and surge past **300+ km/h**; hit glowing cyan track pads to recharge mid-lap.
+- **20-Second Single-Lap Sprint:** Quick `3-2-1-GO` launch against a rival pace car, live `20.00s` target delta, circuit minimap, procedural engine/nitro audio, and persistent personal best lap tracking.
 - **Multi-Touch Mobile Controls:** Simultaneous Left/Right steering, Brake, Nitro, and Auto/Manual throttle toggle built with Jetpack Compose `pointerInput`.
 
 ---
 
-## Bundled CC0 Assets
+## Bundled 3D Assets & Textures
 
-- **3D Models (`app/src/main/assets/models/`):** Kenney Car Kit & City Kit (`race.glb`, `race_future.glb`, `sedan_sports.glb`, `wheel_racing.glb`, `cone.glb`, `tree_large.glb`) — CC0 1.0.
-- **1K PBR Textures (`app/src/main/assets/textures/`):** Poly Haven (`asphalt_track`, `aerial_grass_rock`, `concrete`) — CC0 1.0.
+- **Cars (`app/src/main/assets/models/`):** `ferrari_gt.glb` (Three.js Ferrari 458 — MIT) & `car_concept.glb` (Khronos Group CarConcept — CC BY 4.0).
+- **Trackside Props & PBR Textures (`app/src/main/assets/`):** Poly Haven `concrete_road_barrier` (`barrier.glb`), `street_lamp_01` (`lamp.glb`), `fir_tree_01` bark/twig textures, and 1K `asphalt_track` / `aerial_grass_rock` / `concrete` PBR maps — CC0 1.0.
 
 ---
 

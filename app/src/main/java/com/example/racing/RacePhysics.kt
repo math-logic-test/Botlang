@@ -25,7 +25,7 @@ class RacePhysics(val track: RaceTrack) {
 
   var phase: RacePhase = RacePhase.GARAGE
     private set
-  var selectedCar: CarType = CarType.APEX_F1
+  var selectedCar: CarType = CarType.CORSA_F458
     private set
   var bestLapSec: Float? = null
 
@@ -198,14 +198,14 @@ class RacePhysics(val track: RaceTrack) {
 
     if (phase == RacePhase.GARAGE) {
       garageOrbitAngle += dt * 0.45f
-      val r = 6.2f
+      val r = 5.6f
       camX = carX + sin(garageOrbitAngle) * r
-      camY = carY + 2.15f + 0.15f * sin(garageOrbitAngle * 0.7f)
+      camY = carY + 1.85f + 0.12f * sin(garageOrbitAngle * 0.7f)
       camZ = carZ + cos(garageOrbitAngle) * r
       camLookX = carX
-      camLookY = carY + 0.7f
+      camLookY = carY + 0.58f
       camLookZ = carZ
-      camFovDeg = 50f
+      camFovDeg = 46f
       return StepEvents()
     }
 

@@ -10,6 +10,7 @@
 package com.example
 
 import com.example.racing.CarType
+import com.example.racing.PropKind
 import com.example.racing.RaceInputState
 import com.example.racing.RacePhase
 import com.example.racing.RacePhysics
@@ -33,7 +34,7 @@ class RacePhysicsTest {
     assertTrue(track.props.isNotEmpty())
 
     // Ensure no scenery tree sits inside the drivable road or walls
-    for (prop in track.props.filter { it.isTree }) {
+    for (prop in track.props.filter { it.kind == PropKind.PINE_TREE }) {
       val proj = track.projectPosition(prop.x, prop.z)
       assertTrue(
         "Tree prop too close to track center: ${kotlin.math.abs(proj.lateralOffset)}",
@@ -46,7 +47,7 @@ class RacePhysicsTest {
   fun nitroBoost_raisesSpeedAndFovAboveBaseTopSpeed() {
     val track = RaceTrack()
     val physics = RacePhysics(track)
-    physics.selectCar(CarType.APEX_F1)
+    physics.selectCar(CarType.CORSA_F458)
     physics.startRaceCountdown()
 
     val input = RaceInputState()
@@ -92,7 +93,7 @@ class RacePhysicsTest {
   fun fullSingleLap_completesAroundTwentySecondsTarget() {
     val track = RaceTrack()
     val physics = RacePhysics(track)
-    physics.selectCar(CarType.VORTEX_PROTO)
+    physics.selectCar(CarType.AETHER_CONCEPT)
     physics.startRaceCountdown()
 
     val input = RaceInputState()

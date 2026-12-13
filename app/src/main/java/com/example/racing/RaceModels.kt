@@ -13,6 +13,8 @@ enum class CarType(
   val title: String,
   val subtitle: String,
   val assetPath: String,
+  val paintOverride: FloatArray?,
+  val exhaustZ: Float,
   val baseMaxSpeedMs: Float,
   val nitroMaxSpeedMs: Float,
   val accelMs2: Float,
@@ -22,43 +24,49 @@ enum class CarType(
   val nitroRating: Int,
   val gripRating: Int,
 ) {
-  APEX_F1(
-    title = "Apex F1",
-    subtitle = "Open-wheel track weapon",
-    assetPath = "models/race.glb",
-    baseMaxSpeedMs = 56.5f,   // ~203 km/h
-    nitroMaxSpeedMs = 83.5f,  // ~301 km/h
-    accelMs2 = 34.0f,
-    nitroAccelMs2 = 58.0f,
-    turnRateRad = 1.95f,
+  CORSA_F458(
+    title = "Corsa 458",
+    subtitle = "Rosso Corsa twin-exhaust V8",
+    assetPath = "models/ferrari_gt.glb",
+    paintOverride = null,
+    exhaustZ = -2.26f,
+    baseMaxSpeedMs = 57.5f,   // ~207 km/h
+    nitroMaxSpeedMs = 85.0f,  // ~306 km/h
+    accelMs2 = 35.0f,
+    nitroAccelMs2 = 60.0f,
+    turnRateRad = 1.98f,
     speedRating = 9,
     nitroRating = 9,
     gripRating = 10,
   ),
-  VORTEX_PROTO(
-    title = "Vortex Proto",
-    subtitle = "Aero twin-turbo prototype",
-    assetPath = "models/race_future.glb",
-    baseMaxSpeedMs = 58.0f,   // ~209 km/h
-    nitroMaxSpeedMs = 86.0f,  // ~310 km/h
-    accelMs2 = 33.0f,
-    nitroAccelMs2 = 62.0f,
-    turnRateRad = 1.82f,
+  AETHER_CONCEPT(
+    title = "Aether GT",
+    subtitle = "Carbon-aero gullwing prototype",
+    assetPath = "models/car_concept.glb",
+    paintOverride = null,
+    exhaustZ = -1.96f,
+    baseMaxSpeedMs = 58.5f,   // ~211 km/h
+    nitroMaxSpeedMs = 87.0f,  // ~313 km/h
+    accelMs2 = 34.0f,
+    nitroAccelMs2 = 63.0f,
+    turnRateRad = 1.85f,
     speedRating = 10,
     nitroRating = 10,
     gripRating = 8,
   ),
-  HYPER_GT(
-    title = "Hyper GT",
-    subtitle = "Balanced endurance coupe",
-    assetPath = "models/sedan_sports.glb",
-    baseMaxSpeedMs = 54.5f,   // ~196 km/h
-    nitroMaxSpeedMs = 80.5f,  // ~290 km/h
-    accelMs2 = 36.0f,
-    nitroAccelMs2 = 54.0f,
-    turnRateRad = 2.05f,
+  COBALT_GT(
+    title = "Cobalt 458-R",
+    subtitle = "Electric Cobalt endurance spec",
+    assetPath = "models/ferrari_gt.glb",
+    paintOverride = floatArrayOf(0.03f, 0.24f, 0.88f),
+    exhaustZ = -2.26f,
+    baseMaxSpeedMs = 55.5f,   // ~200 km/h
+    nitroMaxSpeedMs = 82.5f,  // ~297 km/h
+    accelMs2 = 36.5f,
+    nitroAccelMs2 = 56.5f,
+    turnRateRad = 2.08f,
     speedRating = 8,
-    nitroRating = 8,
+    nitroRating = 9,
     gripRating = 10,
   ),
 }
@@ -74,6 +82,12 @@ enum class LapMedal(val label: String) {
   GOLD("GOLD · SUB 19.5s"),
   SILVER("SILVER · SUB 21.0s"),
   BRONZE("FINISHER"),
+}
+
+enum class PropKind {
+  PINE_TREE,
+  BARRIER,
+  LAMP,
 }
 
 class RaceInputState {
@@ -113,7 +127,7 @@ data class NitroPad(
 )
 
 data class SceneryProp(
-  val isTree: Boolean,
+  val kind: PropKind,
   val x: Float,
   val y: Float,
   val z: Float,
@@ -128,7 +142,7 @@ data class MinimapPoint(
 
 data class RaceHudSnapshot(
   val phase: RacePhase = RacePhase.GARAGE,
-  val selectedCar: CarType = CarType.APEX_F1,
+  val selectedCar: CarType = CarType.CORSA_F458,
   val countdownSeconds: Int = 3,
   val goBannerVisible: Boolean = false,
   val lapTimeSec: Float = 0f,

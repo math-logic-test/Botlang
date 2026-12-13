@@ -8,8 +8,13 @@ copyright notice and credit Tamal Mitra as the original author.
 Original Author: Tamal Mitra (https://github.com/math-logic-test)
 Source Repository: https://github.com/math-logic-test/Botlang
 
-Third-Party Public-Domain Assets (CC0 1.0 Universal):
-- 3D car and trackside models (`race.glb`, `race_future.glb`, `sedan_sports.glb`,
-  `wheel_racing.glb`, `cone.glb`, `tree_large.glb`): Kenney Car Kit / City Kit (CC0 1.0).
-- 1K PBR surface textures (`asphalt_diff.jpg`, `asphalt_nor.jpg`,
-  `grass_diff.jpg`, `concrete_diff.jpg`): Poly Haven (CC0 1.0).
+Third-Party Open-Source / Public-Domain 3D Assets & Textures:
+- Ferrari 458 Italia exterior mesh (`ferrari_gt.glb`, derived from Three.js `ferrari.glb`):
+  The Three.js Authors / mrdoob (MIT License).
+- Concept Sports Coupe (`car_concept.glb`, derived from Khronos Group glTF Sample Assets
+  `CarConcept.glb` by Sketchfab / Khronos Group): Creative Commons Attribution 4.0 (CC BY 4.0).
+- Concrete Jersey Barrier (`barrier.glb` — `concrete_road_barrier`), Trackside Lamp
+  (`lamp.glb` — `street_lamp_01`), Pine Bark/Foliage textures (`pine_bark.jpg`,
+  `pine_twig.png` from `fir_tree_01`), and 1K PBR surface maps (`asphalt_diff.jpg`,
+  `asphalt_nor.jpg`, `asphalt_rough.jpg`, `grass_diff.jpg`, `grass_nor.jpg`,
+  `concrete_diff.jpg`, `concrete_nor.jpg`): Poly Haven (CC0 1.0 Universal).

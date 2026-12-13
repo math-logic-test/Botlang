@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-13
+
+### Added
+- **Upgraded OpenGL ES 3.0 PBR + Shadow Pipeline:**
+  - 2048×2048 directional sun shadow map (`GL_DEPTH_COMPONENT24` FBO) with 4-tap PCF soft shadows cast by cars, overhead start gantry, 3D concrete barriers, lamps, and pine trees (`RaceGlRenderer`, `RaceShaders`).
+  - Cook-Torrance GGX PBR shader with procedural sunset-sky IBL reflections, Fresnel clearcoat sheen, ACES Filmic tone mapping, sRGB gamma encoding, and derivative TBN normal/roughness mapping across asphalt, grass, concrete, and car materials.
+  - Distant sunset mountain horizon ring, 3D extruded concrete safety walls, and textured trackside pine trees (`pine_bark.jpg` + `pine_twig.png` alpha-cutout whorls).
+- **Realistic 3D PBR Assets & Hierarchical Loader (`GlbLoader`):**
+  - Full glTF 2.0 scene-graph traversal (`T * R * S` and matrix node transforms), multi-material PBR texture/factor binding, wheel pivot subtree steering & rolling, and 16/32-bit element buffers.
+  - Upgraded 3-car garage lineup: **Corsa 458** (`ferrari_gt.glb`), **Aether GT** (`car_concept.glb`), and **Cobalt 458-R** (Electric Cobalt metallic paint override), plus Poly Haven trackside `barrier.glb` and `lamp.glb`.
+
+### Fixed
+- Fixed inverted triangle winding in `buildTrackRoadMesh` and `buildTrackCurbMesh` (`TrackMeshBuilder`) that previously caused back-face culling to hide the asphalt surface and curbs.
+
 ## [0.3.0] - 2026-12-13
 
 ### Added

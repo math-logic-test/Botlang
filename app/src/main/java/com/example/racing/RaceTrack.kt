@@ -179,41 +179,61 @@ class RaceTrack {
         NitroPad(s, smp.x, smp.y, smp.z, smp.yawRad)
       }
 
-    // Trackside trees and corner cones cleanly outside walls
+    // Trackside pine trees, concrete barriers on fast corners, and raceway lamps
     val propList = mutableListOf<SceneryProp>()
-    for (i in samples.indices step 5) {
+    for (i in samples.indices step 4) {
       val smp = samples[i]
-      val side = if ((i / 5) % 2 == 0) 1f else -1f
-      val offset = WALL_HALF_WIDTH + 5.5f + ((i * 17) % 11).toFloat()
+      val side = if ((i / 4) % 2 == 0) 1f else -1f
+      val offset = WALL_HALF_WIDTH + 6.0f + ((i * 17) % 14).toFloat()
       val tx = smp.x + smp.rx * side * offset
       val tz = smp.z + smp.rz * side * offset
-      if (isClearOfTrack(tx, tz, minWallDist = WALL_HALF_WIDTH + 3.2f)) {
+      if (isClearOfTrack(tx, tz, minWallDist = WALL_HALF_WIDTH + 3.4f)) {
         propList.add(
           SceneryProp(
-            isTree = true,
+            kind = PropKind.PINE_TREE,
             x = tx,
-            y = 0f,
+            y = -0.15f,
             z = tz,
             yawRad = ((i * 53) % 360) * (PI.toFloat() / 180f),
-            scale = 2.8f + ((i * 7) % 4) * 0.45f,
+            scale = 1.0f + ((i * 7) % 4) * 0.22f,
           )
         )
       }
-      // Occasional orange apex cones just inside wall / outside curb on sharp corners
-      if (abs(smp.bankAngleRad) > 0.045f && i % 10 == 0) {
-        val coneSide = if (smp.bankAngleRad > 0f) 1f else -1f
-        val cx = smp.x + smp.rx * coneSide * (ROAD_HALF_WIDTH + CURB_WIDTH + 1.1f)
-        val cz = smp.z + smp.rz * coneSide * (ROAD_HALF_WIDTH + CURB_WIDTH + 1.1f)
+
+      // Poly Haven concrete jersey barriers hugging outer apexes on banked corners
+      if (abs(smp.bankAngleRad) > 0.038f && i % 4 == 0) {
+        val outerSide = if (smp.bankAngleRad > 0f) -1f else 1f
+        val bx = smp.x + smp.rx * outerSide * (WALL_HALF_WIDTH - 0.55f)
+        val bz = smp.z + smp.rz * outerSide * (WALL_HALF_WIDTH - 0.55f)
         propList.add(
           SceneryProp(
-            isTree = false,
-            x = cx,
+            kind = PropKind.BARRIER,
+            x = bx,
             y = smp.y,
-            z = cz,
-            yawRad = smp.yawRad,
-            scale = 1.65f,
+            z = bz,
+            yawRad = smp.yawRad + (PI.toFloat() * 0.5f),
+            scale = 1.55f,
           )
         )
+      }
+
+      // Poly Haven trackside lamps every ~50m alternating sides outside curb
+      if (i % 16 == 0) {
+        val lampSide = if ((i / 16) % 2 == 0) 1f else -1f
+        val lx = smp.x + smp.rx * lampSide * (WALL_HALF_WIDTH + 0.9f)
+        val lz = smp.z + smp.rz * lampSide * (WALL_HALF_WIDTH + 0.9f)
+        if (isClearOfTrack(lx, lz, minWallDist = WALL_HALF_WIDTH + 0.4f)) {
+          propList.add(
+            SceneryProp(
+              kind = PropKind.LAMP,
+              x = lx,
+              y = smp.y - 0.05f,
+              z = lz,
+              yawRad = smp.yawRad,
+              scale = 1.45f,
+            )
+          )
+        }
       }
     }
     props = propList
