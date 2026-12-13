@@ -11,12 +11,12 @@
 
 ---
 
-## Features & Foundation (v0.1.0)
+## Features (v0.2.0)
 
+- **NBot Language System Engine (`com.example.nbot`):** Modular CPU-first language processing pipeline with subword embeddings + Fourier positional encoding (Layer 0), 4-track Multi-Aspect EMA Registers + `K=64` Sparse Retrieval with importance-weighted eviction (Layer 1), Competitive Top-5 Gating + strict DAG Pattern Graph (Layer 2), fixed zero-padded IntegrationBot (Layer 3), and online `Ingest`, `Classify`, `Extract`, and constrained `Generate` (Layer 4–5).
+- **Console, Debug Dashboard & Spec Lab:** Switch live between **Learning**, **Inference**, and **Inspection** modes across **Logs**, **Medical**, **Legal**, **Code**, and **General** domains; inspect live vitals sparklines, Pattern Graph DAG edges, declarative BotLang specs, and the automated Week 1–7 evaluation suite.
 - **Modern Android Architecture:** Built with Kotlin, Jetpack Compose, Material Design 3, edge-to-edge rendering (`enableEdgeToEdge`), and bundled typography (`Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono`).
-- **Custom Adaptive Branding:** Dedicated Botlang adaptive & multi-density raster launcher icons (`mdpi` to `xxxhdpi`).
-- **Deterministic Release Signing:** Uses a single persistent upload keystore (never ephemeral random keys) so every release APK remains upgrade-compatible.
-- **Automated GitHub Actions CI/CD:** Runs unit tests and compiles both **Debug** and **Release** APKs automatically, with tagged GitHub Releases and SHA-256 checksums.
+- **Custom Adaptive Branding & Deterministic Release Signing:** Dedicated Botlang adaptive & multi-density launcher icons (`mdpi` to `xxxhdpi`) and persistent upload keystore signing via GitHub Actions CI/CD.
 
 ---
 
@@ -33,7 +33,7 @@ Botlang/
 │   └── CODEOWNERS
 ├── app/
 │   ├── build.gradle.kts         # App configuration, dependencies, signingConfigs
-│   └── src/                     # Kotlin/Compose source, tests, and Android resources
+│   └── src/                     # Kotlin/Compose source, NBot engine, tests & resources
 ├── docs/
 │   ├── KEYSTORE_SETUP.md        # First-time persistent signing keystore guide
 │   └── VERSIONING.md            # Semantic versioning & release tag workflow
@@ -44,7 +44,7 @@ Botlang/
 ├── LICENSE                      # GNU General Public License v3.0
 ├── NOTICE                       # Required copyright & attribution notice
 ├── SECURITY.md
-└── VERSION                      # Current semantic version (0.1.0)
+└── VERSION                      # Current semantic version (0.2.0)
 ```
 
 ---

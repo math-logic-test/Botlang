@@ -25,4 +25,6 @@ my-upload-key.jks
 *.apk
 *.aab
 .android-preview/
+.aistudio/
+.build-outputs/
 public/assets/aistudio/
