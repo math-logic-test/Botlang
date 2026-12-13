@@ -1,9 +1,9 @@
 {
-  "project": "Botlang",
+  "project": "Botlang / NBot Language System",
   "author": "Tamal Mitra",
   "license": "GNU GPL v3.0",
-  "version": "0.1.0",
-  "versionCode": 1,
+  "version": "0.2.0",
+  "versionCode": 2,
   "applicationId": "com.aistudio.botlang.kxqmtp",
   "namespace": "com.example",
   "features": [
@@ -12,16 +12,6 @@
       "name": "Botlang Identity & Custom Adaptive Icon",
       "version": "0.1.0",
       "status": "implemented",
-      "artifacts": [
-        "metadata.json",
-        "settings.gradle.kts",
-        "app/build.gradle.kts",
-        "app/src/main/res/values/strings.xml",
-        "app/src/main/res/drawable/ic_launcher_background.xml",
-        "app/src/main/res/drawable/ic_launcher_foreground.xml",
-        "app/src/main/res/mipmap-mdpi/ic_launcher.png",
-        "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png"
-      ],
       "invariants": [
         "applicationId remains com.aistudio.botlang.kxqmtp",
         "app_name remains Botlang",
@@ -33,80 +23,85 @@
       "name": "Botlang Material 3 Theme & Bundled Typography",
       "version": "0.1.0",
       "status": "implemented",
-      "artifacts": [
-        "app/src/main/java/com/example/ui/theme/Color.kt",
-        "app/src/main/java/com/example/ui/theme/Type.kt",
-        "app/src/main/java/com/example/ui/theme/Theme.kt",
-        "app/src/main/res/font/space_grotesk.ttf",
-        "app/src/main/res/font/plus_jakarta_sans.ttf",
-        "app/src/main/res/font/jetbrains_mono.ttf"
-      ],
       "invariants": [
         "Light and Dark M3 color schemes defined",
-        "All fonts bundled statically in res/font/"
+        "Space Grotesk, Plus Jakarta Sans, JetBrains Mono bundled statically in res/font/"
       ]
     },
     {
       "id": "FEAT-003",
-      "name": "Botlang Workspace Starter Screen",
+      "name": "GitHub Actions CI/CD & Deterministic Signing",
       "version": "0.1.0",
       "status": "implemented",
-      "artifacts": [
-        "app/src/main/java/com/example/MainActivity.kt"
-      ],
-      "testTags": [
-        "hero_header_card",
-        "version_badge",
-        "meta_version_card",
-        "meta_license_card",
-        "meta_author_card",
-        "module_ci",
-        "module_memory",
-        "module_core",
-        "copyright_footer"
-      ],
       "invariants": [
-        "Edge-to-edge WindowInsets.safeDrawing applied",
-        "Responsive max width 600.dp",
-        "Displays live BuildConfig.VERSION_NAME and Tamal Mitra GPL-3.0 notice"
+        "Builds both Debug and Release APKs",
+        "Never generates random ephemeral release keys"
       ]
     },
     {
       "id": "FEAT-004",
-      "name": "GitHub Actions CI/CD & Deterministic Signing",
+      "name": "Strong License, Copyright & Repository Documentation",
       "version": "0.1.0",
       "status": "implemented",
-      "artifacts": [
-        ".github/workflows/android-ci.yml",
-        ".github/workflows/release.yml",
-        "docs/KEYSTORE_SETUP.md",
-        "docs/VERSIONING.md"
-      ],
       "invariants": [
-        "Builds both Debug and Release APKs",
-        "Never generates random ephemeral release keys",
-        "Uses JDK 21 and Gradle wrapper"
+        "GNU GPL v3.0 license preserved",
+        "Tamal Mitra attribution preserved in NOTICE, COPYRIGHT.md, and source headers"
       ]
     },
     {
       "id": "FEAT-005",
-      "name": "Strong License, Copyright & Repository Documentation",
-      "version": "0.1.0",
+      "name": "NBot Layer 0 — Subword Tokenizer, 64d Embeddings, PositionalEncoder, FreqBot",
+      "version": "0.2.0",
       "status": "implemented",
-      "artifacts": [
-        "LICENSE",
-        "NOTICE",
-        "COPYRIGHT.md",
-        "README.md",
-        "CONTRIBUTING.md",
-        "CODE_OF_CONDUCT.md",
-        "SECURITY.md",
-        "CHANGELOG.md",
-        "VERSION"
-      ],
       "invariants": [
-        "GNU GPL v3.0 license preserved",
-        "Tamal Mitra attribution preserved in NOTICE, COPYRIGHT.md, and source headers"
+        "64-dim vector space",
+        "Exact sinusoidal Fourier positional encoding",
+        "4-class FreqBot basis routing (HIGH->Linear, MID->Poly, LOW->Fourier, RARE->RBF)"
+      ]
+    },
+    {
+      "id": "FEAT-006",
+      "name": "NBot Layer 1 — 4 Multi-Aspect EMA Tracks, K=64 Sparse Retrieval, Compression",
+      "version": "0.2.0",
+      "status": "implemented",
+      "invariants": [
+        "SYNTACTIC(0.80), SEMANTIC(0.90), ENTITY(0.95), STYLE(0.98) each R^32 with L2 stability norm",
+        "Importance-weighted eviction (0.4 recency + 0.4 usefulness + 0.2 novelty) instead of LRU",
+        "Periodic context compression every 50 tokens"
+      ]
+    },
+    {
+      "id": "FEAT-007",
+      "name": "NBot Layer 2 & 3 — Competitive Top-5 Gating, Co-Activation Pattern Graph DAG, Fixed-Dim IntegrationBot & AmbiguityBot",
+      "version": "0.2.0",
+      "status": "implemented",
+      "invariants": [
+        "Max 5 active bots per token",
+        "Co-activation gated incremental edge updates + DAG cycle check",
+        "IntegrationBot fixed 5x32=160 input with zero-padding",
+        "AmbiguityBot variance check + sparse retrieval disambiguation"
+      ]
+    },
+    {
+      "id": "FEAT-008",
+      "name": "NBot Layer 4 & 5 — Constrained Decoding with Strength Dial, Beam Search, Lifecycle Manager & Meta-Bot",
+      "version": "0.2.0",
+      "status": "implemented",
+      "invariants": [
+        "constraint_strength dial in [0.0, 1.0] with StyleBot suggestion + user override",
+        "Beam width 3 cohesion scoring + lightweight IntegrationBot self-check",
+        "Lifecycle merge/prune/split with loss guard + Meta-Bot rolling vitals"
+      ]
+    },
+    {
+      "id": "FEAT-009",
+      "name": "NBot Interactive Console, Debug Dashboard, Modes & Spec Lab UI",
+      "version": "0.2.0",
+      "status": "implemented",
+      "invariants": [
+        "Learning / Inference / Inspection deployment modes",
+        "Ingest, Classify, Extract, Constrained Generate with responsible_bots traceability",
+        "Live Vitals charts, Bot Registry inspector, Pattern Graph DAG canvas, Retrieval Store table, Declarative BotLang Spec viewer, and Evaluation Suite"
       ]
     }
   ]
